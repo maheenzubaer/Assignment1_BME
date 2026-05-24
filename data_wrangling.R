@@ -46,3 +46,22 @@ data <- inner_join(
   metadata_clean,
   by = "Patient_ID"
 )
+#ggplot boxplot
+
+install.packages("ggplot2")
+library(ggplot2)
+
+# COMPONENT 2: Faceted Boxplots (Publication-Ready)
+
+ggplot(data, aes(x = Condition, y = expression, fill = Condition)) +
+  geom_boxplot(outlier.shape = 21, outlier.size = 2, alpha = 0.8) +
+  facet_wrap(~ gene, scales = "free_y") +
+  scale_fill_manual(values = c("Normal" = "#2980B9", "Tumor" = "#E74C3C")) +
+  labs(
+    title = "Gene Expression: Tumor vs Normal",
+    x = "Condition",
+    y = "log2 Expression",
+    fill = "Condition"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
