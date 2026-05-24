@@ -8,9 +8,9 @@ library(tidyverse)
 #fix key mismatch
 
 expr_matrix <- expr_matrix%>%
-  rename(Patient_id = Sample_Ref) %>%
-  mutate(Patient_id = str_replace_all(Patient_id, "_", "-"))
-expr_matrix$Patient_id
+  rename(Patient_ID = Sample_Ref) %>%
+  mutate(Patient_ID = str_replace_all(Patient_ID, "_", "-"))
+expr_matrix$Patient_ID
 
 #data type corruption
 
@@ -31,3 +31,18 @@ metadata_clean <- metadata %>%
   filter(!is.na(Condition)) %>%      
   filter(Condition != "") %>%         
   filter(Condition != "NA") 
+
+#joining
+
+expr_long <- expr_matrix %>%
+  pivot_longer(
+    cols = starts_with("Gene_"),  
+    names_to = "gene",             
+    values_to = "expression"       
+  )
+
+data <- inner_join(
+  expr_long,
+  metadata_clean,
+  by = "Patient_ID"
+)
