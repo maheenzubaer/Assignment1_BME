@@ -84,4 +84,27 @@ The majority of healthy individuals express Gene_C at low baseline levels. Howev
 -A hidden molecular subtype not captured by clinical diagnosis
 -False negatives in standard pathology
 
+Section-3
 
+Task: Suppose an inexperienced biomedical engineer calculates only the standard arithmetic mean average of this gene's expression to compare the Normal group against the Tumor group.
+
+Answer:
+
+Mathematical Flaw:
+
+For Gene_C, Normal patients have bimodal distribution: 4 patients at 1.0-1.3 and 2 patients at 9.8-10.2.
+The arithmetic mean of all Normal patients = (1.0+1.1+1.2+1.3+9.8+10.2) ÷ 6 = 4.1
+This mean of 4.1 represents no actual patient. It falls in the empty gap between the low and high subgroups.
+
+Clinical Consequence:
+
+If a diagnostic cutoff is set at 4.1:
+
+Low Expressors (n=4): Expression 1.0-1.3, Diagnosed as Healthy, Result: Correct
+
+High Expressors (n=2): Expression 9.8-10.2, Diagnosed as Diseased, Result: False Positive
+
+Tumor Patients (n=4): Expression ~9.0, Diagnosed as Diseased, Result: Correct
+
+33% of healthy patients (2 out of 6) would receive false positive diagnoses. These individuals would suffer unnecessary anxiety, invasive follow-up procedures, potential harmful treatments, and increased healthcare costs.
+In bimodal data, the mean falls into empty space between clusters. Biomedical engineers must visualize individual data points (geom_jitter()) before calculating summary statistics to detect bimodal distributions and avoid this dangerous flaw.
