@@ -22,3 +22,12 @@ metadata <- metadata %>%
   )) %>%
   mutate(Age = as.numeric(Age)) 
 
+#fixing rows with missing values
+names(metadata)
+colSums(is.na(metadata))
+sum(metadata$Condition == "")
+
+metadata_clean <- metadata %>%
+  filter(!is.na(Condition)) %>%      
+  filter(Condition != "") %>%         
+  filter(Condition != "NA") 
