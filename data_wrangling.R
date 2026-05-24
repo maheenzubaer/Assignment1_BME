@@ -11,3 +11,14 @@ expr_matrix <- expr_matrix%>%
   rename(Patient_id = Sample_Ref) %>%
   mutate(Patient_id = str_replace_all(Patient_id, "_", "-"))
 expr_matrix$Patient_id
+
+#data type corruption
+
+metadata <- metadata %>%
+  mutate(Age = case_when(
+    Age == "fifty-two"   ~ "52",
+    Age == "sixty-seven" ~ "67",
+    TRUE ~ Age  
+  )) %>%
+  mutate(Age = as.numeric(Age)) 
+
