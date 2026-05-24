@@ -59,3 +59,29 @@ This shows that 33% of Normal patients (2 out of 6) have the anomalous high expr
 
 
 section:2
+Task: Describe what you observe when you look closely at the individual patient data points (geom_jitter()) for this specific gene compared to its overall boxplot summary.
+
+Guided Question: How do the majority of healthy individuals express this gene, and what happens to the specific subset of outlier patients within that same healthy group?
+
+Answer:
+For Gene_C, the boxplot and the individual jitter points reveal two completely different stories.
+
+The boxplot for Gene_C in Normal patients shows a single box with a median of approximately 1.25. This gives the impression that most Normal patients have uniformly low expression of Gene_C.
+
+The Individual Data Points:
+
+Looking at the jittered points reveals that the "Normal" group is actually composed of two completely distinct patient subgroups:
+
+Majority of healthy individuals (n=4, 67%): Express Gene_C at very low levels (1.0 – 1.3)
+
+Subset of outlier patients (n=2, 33%): Express Gene_C at very high levels (9.8 – 10.2)
+
+Conclusion:
+
+The majority of healthy individuals express Gene_C at low baseline levels. However, a distinct subset of outlier patients within the same healthy group express Gene_C at tumor-like levels, despite being clinically diagnosed as Normal. This suggests these outlier patients may represent either:
+
+-Undiagnosed early-stage disease
+-A hidden molecular subtype not captured by clinical diagnosis
+-False negatives in standard pathology
+
+
