@@ -65,3 +65,20 @@ ggplot(data, aes(x = Condition, y = expression, fill = Condition)) +
   ) +
   theme_bw() +
   theme(legend.position = "bottom")
+
+#polished overlay with geom_jitter
+
+ggplot(data, aes(x = Condition, y = expression, fill = Condition, color = Condition)) +
+  geom_boxplot(outlier.shape = 21, outlier.size = 2, alpha = 0.8) +
+  geom_jitter(alpha = 0.6, width = 0.1, size = 2) +
+  facet_wrap(~ gene, scales = "free_y") +
+  scale_fill_manual(values = c("Normal" = "#2980B9", "Tumor" = "#E74C3C")) +
+  scale_color_manual(values = c("Normal" = "#6C3483", "Tumor" = "#0E6655")) +
+  labs(
+    title = "Gene Expression: Tumor vs Normal",
+    x = "Condition",
+    y = "log2 Expression",
+    fill = "Condition"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
